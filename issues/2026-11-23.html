@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI × UI × UX 週報精選 — 2026/11/09 – 2026/11/16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000; --text: #242424; --text-soft: #6b6b6b; --text-faint: #a8a8a8;
+    --bg: #ffffff; --divider: #f2f2f2; --tag-bg: #f2f2f2; --btn-bg: #191919; --btn-text: #ffffff;
+    --medium-green: #1a8917;
+    --accent-ai: #c4561d; --accent-ai-tint: rgba(196, 86, 29, 0.08);
+    --accent-ux: var(--medium-green); --accent-ux-tint: rgba(26, 137, 23, 0.08);
+    --font-ui: "Inter", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-body: "Source Serif 4", "Noto Serif TC", Georgia, Cambria, "Times New Roman", serif;
+    --font-display: "DM Serif Display", "Noto Serif TC", Georgia, serif;
+    --fs-hero: clamp(48px, 9vw, 96px); --fs-subtitle: 22px; --fs-section-title: 24px;
+    --fs-story-title: 20px; --fs-body: 20px; --fs-summary: 16px; --fs-ui: 14px; --fs-meta: 13px; --fs-tag: 14px;
+    --fw-regular: 400; --fw-medium: 500; --fw-bold: 700;
+    --lh-hero: 1.0; --lh-heading: 1.25; --lh-body: 1.6; --lh-summary: 1.5;
+    --ls-hero: -0.03em; --ls-heading: -0.01em;
+    --column: 680px; --page-width: 1192px; --topbar-height: 57px; --gutter: 24px;
+    --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 48px; --space-2xl: 56px;
+    --border-line: 1px solid var(--divider); --border-accent-width: 3px; --radius-pill: 99em;
+    --btn-padding: 10px 40px; --btn-sm-padding: 6px 16px; --tag-padding: 6px 14px;
+    --transition: 0.2s ease;
+  }
+  .section--ai { --accent: var(--accent-ai); --accent-tint: var(--accent-ai-tint); }
+  .section--ux { --accent: var(--accent-ux); --accent-tint: var(--accent-ux-tint); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body);
+         font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); height: var(--topbar-height);
+            border-bottom: var(--border-line); }
+  .topbar-inner { max-width: var(--page-width); height: 100%; margin: 0 auto; padding: 0 var(--gutter);
+                  display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--font-display); font-size: 26px; color: var(--black); text-decoration: none; }
+  .topbar-link { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft);
+                 text-decoration: none; transition: color var(--transition); }
+  .topbar-link:hover { color: var(--text); }
+  .hero { border-bottom: var(--border-line); }
+  .hero-inner { max-width: var(--page-width); margin: 0 auto; padding: 88px var(--gutter) 80px; }
+  .hero h1 { font-family: var(--font-display); font-weight: var(--fw-regular); font-size: var(--fs-hero);
+             line-height: var(--lh-hero); letter-spacing: var(--ls-hero); color: var(--black); margin: 0 0 var(--space-md); }
+  .hero-sub { font-size: var(--fs-subtitle); color: var(--text); margin: 0 0 var(--space-sm); max-width: 640px; }
+  .hero-date { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft); margin: 0 0 var(--space-lg); }
+  .btn-primary { display: inline-block; font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: var(--fw-medium);
+                 background: var(--btn-bg); color: var(--btn-text); padding: var(--btn-padding);
+                 border-radius: var(--radius-pill); text-decoration: none; transition: opacity var(--transition); }
+  .btn-primary:hover { opacity: 0.85; }
+  main { max-width: var(--column); margin: 0 auto; padding: var(--space-2xl) var(--gutter) var(--space-xl); }
+  .section + .section { margin-top: var(--space-2xl); padding-top: var(--space-2xl); border-top: var(--border-line); }
+  .section-head { border-left: var(--border-accent-width) solid var(--accent); padding-left: var(--space-sm);
+                  margin-bottom: var(--space-sm); }
+  .section-title { font-family: var(--font-ui); font-size: var(--fs-section-title); font-weight: var(--fw-bold);
+                   letter-spacing: var(--ls-heading); color: var(--black); margin: 0; line-height: var(--lh-heading); }
+  .section-desc { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-soft); margin: 4px 0 0; }
+  .story { display: grid; grid-template-columns: 48px 1fr; gap: 0; padding: var(--space-md) 0; border-bottom: var(--border-line); }
+  .story:last-child { border-bottom: none; }
+  .story-num { font-family: var(--font-ui); font-size: 28px; font-weight: var(--fw-bold); color: var(--text-faint); line-height: 1.1; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: 12px; }
+  .tag { font-family: var(--font-ui); font-size: var(--fs-tag); background: var(--tag-bg); color: var(--text);
+         padding: var(--tag-padding); border-radius: var(--radius-pill); line-height: 1.2; }
+  .tag--accent { background: var(--accent-tint); color: var(--accent); }
+  .story-title { font-family: var(--font-ui); font-weight: var(--fw-bold); font-size: var(--fs-story-title);
+                 line-height: var(--lh-heading); letter-spacing: var(--ls-heading); color: var(--black); margin: 0 0 var(--space-xs); }
+  .story-title a { text-decoration: none; }
+  .story-title a:hover { text-decoration: underline; }
+  .story-summary { font-size: var(--fs-summary); line-height: var(--lh-summary); color: var(--text-soft); margin: 0 0 var(--space-sm);
+                   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .refs { font-family: var(--font-ui); font-size: var(--fs-meta); margin: 0 0 var(--space-sm); }
+  .refs-label { color: var(--text-faint); }
+  .refs ul { margin: 4px 0 0; padding-left: 18px; }
+  .refs li { color: var(--text-soft); line-height: 1.6; }
+  .refs a { color: var(--text-soft); text-decoration: none; }
+  .refs a:hover { color: var(--text); text-decoration: underline; }
+  .story-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+  .btn-outline { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text); border: 1px solid var(--text);
+                 background: transparent; padding: var(--btn-sm-padding); border-radius: var(--radius-pill);
+                 text-decoration: none; transition: background var(--transition), color var(--transition); }
+  .btn-outline:hover { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+  .story-source { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-soft); }
+  footer { border-top: var(--border-line); text-align: center; padding: var(--space-lg) var(--gutter) var(--space-xl); }
+  .footer-link { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft); text-decoration: none; transition: color var(--transition); }
+  .footer-link:hover { color: var(--text); text-decoration: underline; }
+  .footer-name { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-faint); margin: var(--space-xs) 0 0; }
+  @media (max-width: 728px) {
+    body { font-size: 18px; line-height: 1.55; }
+    .hero-inner { padding: 56px var(--gutter) 48px; }
+    .story { grid-template-columns: 1fr; }
+    .story-num { font-size: 15px; color: var(--accent); margin-bottom: var(--space-xs); }
+    .story-title { font-size: 18px; }
+    .story-summary { font-size: 15px; }
+    .section-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">AI × UI × UX</a>
+    <a class="topbar-link" href="../index.html">返回首頁</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>AI × UI × UX 週報精選</h1>
+    <p class="hero-sub">Apple 傳出自主代理計畫、Gemini 4 與 GPT-6.2 接連登場；設計端則聚焦如何為 AI 代理設計旅程、降低等待感，以及在無法接觸使用者時仍能做研究。</p>
+    <p class="hero-date">2026/11/16 – 2026/11/23</p>
+    <a class="btn-primary" href="../index.html">返回首頁</a>
+  </div>
+</header>
+
+<main>
+  <section class="section section--ai">
+    <div class="section-head">
+      <h2 class="section-title">AI 工具與應用</h2>
+      <p class="section-desc">模型、代理與語音應用 · 3 則</p>
+    </div>
+      <article class="story">
+        <div class="story-num">01</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">AI Agent</span><span class="tag">Apple</span><span class="tag">作業系統</span></div>
+          <h3 class="story-title"><a href="https://www.bloomberg.com/news/articles/2026-11-19/apple-is-working-on-ai-agent-for-device-control-apps-browsing-and-coding" target="_blank" rel="noopener">Apple 傳出開發可操控裝置、App、瀏覽與寫程式的自主 AI 代理</a></h3>
+          <p class="story-summary">Bloomberg 報導 Apple 正徵才打造能規劃並執行跨 App、瀏覽器、命令列與 API 多步驟任務的主動式代理，並協調多個專責子代理。同時 macOS 27.3 將新增警示，提醒使用者重新考慮是否讓第三方代理控制 Mac。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://www.bloomberg.com/news/articles/2026-11-19/apple-is-working-on-ai-agent-for-device-control-apps-browsing-and-coding" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Bloomberg · via TLDR</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">02</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">模型更新</span><span class="tag">Gemini 4</span><span class="tag">GPT-6.2</span></div>
+          <h3 class="story-title"><a href="https://flagnewsletter.substack.com/p/google-gemini-4openai-gpt-62" target="_blank" rel="noopener">Gemini 4 Hydrogen 免費開放、GPT-6.2 推出 Astra 與 Sol，另有只做分類的 Gemini Decision</a></h3>
+          <p class="story-summary">Google 的 Gemini 4 Hydrogen 執行速度號稱為前代 Flash 的 2.5 倍，並導入 Google 搜尋；OpenAI 同步推出 GPT-6.2 的 Astra（複雜任務）與 Sol（日常），官方也承認 Astra 的防越獄能力退步。Gemini Decision 則只回傳機率與信心分數，替多模態分類流程降低成本。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://flagnewsletter.substack.com/p/google-gemini-4openai-gpt-62" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">FLAG 電子報 · Substack</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">03</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Voice Agent</span><span class="tag">Latency</span><span class="tag">Tool Calling</span></div>
+          <h3 class="story-title"><a href="https://aishwaryasrinivasan.substack.com/p/how-to-build-an-ai-voice-agent-speech" target="_blank" rel="noopener">打造 AI 語音代理：語音到語音、工具呼叫與延遲預算</a></h3>
+          <p class="story-summary">文章指出語音代理本質是延遲工程：使用者停頓超過約一秒就會覺得中斷。作者比較「STT→LLM→TTS」串接式與語音到語音模型兩種架構，說明輪替判斷、插話處理，以及工具呼叫如何不破壞對話節奏。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://aishwaryasrinivasan.substack.com/p/how-to-build-an-ai-voice-agent-speech" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">AI with Aish · Substack</span></div>
+        </div>
+      </article>
+  </section>
+
+  <section class="section section--ux">
+    <div class="section-head">
+      <h2 class="section-title">UI/UX 設計</h2>
+      <p class="section-desc">代理體驗、互動細節與研究方法 · 4 則</p>
+    </div>
+      <article class="story">
+        <div class="story-num">04</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Agentic UX</span><span class="tag">Journey Map</span><span class="tag">AI Design</span></div>
+          <h3 class="story-title"><a href="https://www.agentexperiences.com/axd/journey-map" target="_blank" rel="noopener">為 AI 代理畫旅程圖：Agentic Experience Design 的人機協作模式</a></h3>
+          <p class="story-summary">Smashing 的 Vitaly Friedman 介紹 Alan Weibel 的 Agentic Experience Design，提出代理旅程圖與人機互動模式。重點是除了讓產品「機器可讀」，更要設計探索、錯誤復原、監督、交接與核准流程。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://www.agentexperiences.com/axd/journey-map" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Smashing Newsletter · agentexperiences.com</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">05</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Loading UX</span><span class="tag">感知時間</span><span class="tag">互動設計</span></div>
+          <h3 class="story-title"><a href="https://smart-interface-design-patterns.com/articles/designing-better-loading-progress-ux/" target="_blank" rel="noopener">載入與進度 UX：依等待時間選擇合適的載入指示</a></h3>
+          <p class="story-summary">文章強調感知等待時間比實際時間重要：被動等待會被高估約 36%，速度改善需達 20% 才會被察覺。設計載入指示時應回答「還要多久」與「是否在運作」，並依預期等待長度搭配進度條或狀態文字。</p>
+          <div class="refs"><span class="refs-label">參考連結</span><ul><li><a href="https://uxdesign.cc/loading-progress-indicators-ui-components-series-f4b1fc35339a" target="_blank" rel="noopener">Loading & progress indicators（UX Collective）</a></li><li><a href="https://www.smashingmagazine.com/2015/09/why-performance-matters-the-perception-of-time/" target="_blank" rel="noopener">Why Performance Matters: The Perception of Time（Smashing）</a></li></ul></div>
+          <div class="story-actions"><a class="btn-outline" href="https://smart-interface-design-patterns.com/articles/designing-better-loading-progress-ux/" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Smashing Newsletter · Smart Interface Design Patterns</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">06</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">UX Research</span><span class="tag">Guerrilla</span><span class="tag">方法論</span></div>
+          <h3 class="story-title"><a href="https://www.smashingmagazine.com/2024/05/how-run-ux-research-without-access-users/" target="_blank" rel="noopener">沒有使用者可訪談時，如何做 UX 研究</a></h3>
+          <p class="story-summary">Vitaly Friedman 提醒沒有使用者就不算真正的研究，但仍可透過接近客戶的同事（業務、客服、QA）、搜尋記錄與客服工單掌握痛點。也建議釐清「無法接觸」的真正原因，並用小量定期訪談累積說服力。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://www.smashingmagazine.com/2024/05/how-run-ux-research-without-access-users/" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Smashing Magazine · Vitaly Friedman</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">07</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Stitch</span><span class="tag">Google Labs</span><span class="tag">Prototyping</span></div>
+          <h3 class="story-title"><a href="https://stitch.withgoogle.com/rapid" target="_blank" rel="noopener">Google Stitch 新實驗 Rapid：用 Gemini Decisions API 把提示詞變成可點擊流程</a></h3>
+          <p class="story-summary">TLDR 贊助內容介紹 Google Labs 的 Stitch Rapid Ideation，宣稱能在數秒內把提示詞轉成可點擊的流程原型，值得設計師試用以加速早期構想驗證。（為廣告內容，建議自行評估。）</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://stitch.withgoogle.com/rapid" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Google Labs · via TLDR（贊助）</span></div>
+        </div>
+      </article>
+  </section>
+</main>
+
+<footer>
+  <a class="footer-link" href="../index.html">返回首頁</a>
+  <p class="footer-name">AI × UI × UX 週報精選 · 共收錄 7 則</p>
+</footer>
+
+</body>
+</html>
