@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI × UI × UX 週報精選 — 2026/11/23 – 2026/11/30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000; --text: #242424; --text-soft: #6b6b6b; --text-faint: #a8a8a8;
+    --bg: #ffffff; --divider: #f2f2f2; --tag-bg: #f2f2f2; --btn-bg: #191919; --btn-text: #ffffff;
+    --medium-green: #1a8917;
+    --accent-ai: #c4561d; --accent-ai-tint: rgba(196, 86, 29, 0.08);
+    --accent-ux: var(--medium-green); --accent-ux-tint: rgba(26, 137, 23, 0.08);
+    --font-ui: "Inter", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-body: "Source Serif 4", "Noto Serif TC", Georgia, Cambria, "Times New Roman", serif;
+    --font-display: "DM Serif Display", "Noto Serif TC", Georgia, serif;
+    --fs-hero: clamp(48px, 9vw, 96px); --fs-subtitle: 22px; --fs-section-title: 24px;
+    --fs-story-title: 20px; --fs-body: 20px; --fs-summary: 16px; --fs-ui: 14px; --fs-meta: 13px; --fs-tag: 14px;
+    --fw-regular: 400; --fw-medium: 500; --fw-bold: 700;
+    --lh-hero: 1.0; --lh-heading: 1.25; --lh-body: 1.6; --lh-summary: 1.5;
+    --ls-hero: -0.03em; --ls-heading: -0.01em;
+    --column: 680px; --page-width: 1192px; --topbar-height: 57px; --gutter: 24px;
+    --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 48px; --space-2xl: 56px;
+    --border-line: 1px solid var(--divider); --border-accent-width: 3px; --radius-pill: 99em;
+    --btn-padding: 10px 40px; --btn-sm-padding: 6px 16px; --tag-padding: 6px 14px;
+    --transition: 0.2s ease;
+  }
+  .section--ai { --accent: var(--accent-ai); --accent-tint: var(--accent-ai-tint); }
+  .section--ux { --accent: var(--accent-ux); --accent-tint: var(--accent-ux-tint); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body);
+         font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); height: var(--topbar-height);
+            border-bottom: var(--border-line); }
+  .topbar-inner { max-width: var(--page-width); height: 100%; margin: 0 auto; padding: 0 var(--gutter);
+                  display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--font-display); font-size: 26px; color: var(--black); text-decoration: none; }
+  .topbar-link { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft);
+                 text-decoration: none; transition: color var(--transition); }
+  .topbar-link:hover { color: var(--text); }
+  .hero { border-bottom: var(--border-line); }
+  .hero-inner { max-width: var(--page-width); margin: 0 auto; padding: 88px var(--gutter) 80px; }
+  .hero h1 { font-family: var(--font-display); font-weight: var(--fw-regular); font-size: var(--fs-hero);
+             line-height: var(--lh-hero); letter-spacing: var(--ls-hero); color: var(--black); margin: 0 0 var(--space-md); }
+  .hero-sub { font-size: var(--fs-subtitle); color: var(--text); margin: 0 0 var(--space-sm); max-width: 640px; }
+  .hero-date { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft); margin: 0 0 var(--space-lg); }
+  .btn-primary { display: inline-block; font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: var(--fw-medium);
+                 background: var(--btn-bg); color: var(--btn-text); padding: var(--btn-padding);
+                 border-radius: var(--radius-pill); text-decoration: none; transition: opacity var(--transition); }
+  .btn-primary:hover { opacity: 0.85; }
+  main { max-width: var(--column); margin: 0 auto; padding: var(--space-2xl) var(--gutter) var(--space-xl); }
+  .section + .section { margin-top: var(--space-2xl); padding-top: var(--space-2xl); border-top: var(--border-line); }
+  .section-head { border-left: var(--border-accent-width) solid var(--accent); padding-left: var(--space-sm);
+                  margin-bottom: var(--space-sm); }
+  .section-title { font-family: var(--font-ui); font-size: var(--fs-section-title); font-weight: var(--fw-bold);
+                   letter-spacing: var(--ls-heading); color: var(--black); margin: 0; line-height: var(--lh-heading); }
+  .section-desc { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-soft); margin: 4px 0 0; }
+  .story { display: grid; grid-template-columns: 48px 1fr; gap: 0; padding: var(--space-md) 0; border-bottom: var(--border-line); }
+  .story:last-child { border-bottom: none; }
+  .story-num { font-family: var(--font-ui); font-size: 28px; font-weight: var(--fw-bold); color: var(--text-faint); line-height: 1.1; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: 12px; }
+  .tag { font-family: var(--font-ui); font-size: var(--fs-tag); background: var(--tag-bg); color: var(--text);
+         padding: var(--tag-padding); border-radius: var(--radius-pill); line-height: 1.2; }
+  .tag--accent { background: var(--accent-tint); color: var(--accent); }
+  .story-title { font-family: var(--font-ui); font-weight: var(--fw-bold); font-size: var(--fs-story-title);
+                 line-height: var(--lh-heading); letter-spacing: var(--ls-heading); color: var(--black); margin: 0 0 var(--space-xs); }
+  .story-title a { text-decoration: none; }
+  .story-title a:hover { text-decoration: underline; }
+  .story-summary { font-size: var(--fs-summary); line-height: var(--lh-summary); color: var(--text-soft); margin: 0 0 var(--space-sm);
+                   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .refs { font-family: var(--font-ui); font-size: var(--fs-meta); margin: 0 0 var(--space-sm); }
+  .refs-label { color: var(--text-faint); }
+  .refs ul { margin: 4px 0 0; padding-left: 18px; }
+  .refs li { color: var(--text-soft); line-height: 1.6; }
+  .refs a { color: var(--text-soft); text-decoration: none; }
+  .refs a:hover { color: var(--text); text-decoration: underline; }
+  .story-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+  .btn-outline { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text); border: 1px solid var(--text);
+                 background: transparent; padding: var(--btn-sm-padding); border-radius: var(--radius-pill);
+                 text-decoration: none; transition: background var(--transition), color var(--transition); }
+  .btn-outline:hover { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+  .story-source { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-soft); }
+  footer { border-top: var(--border-line); text-align: center; padding: var(--space-lg) var(--gutter) var(--space-xl); }
+  .footer-link { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft); text-decoration: none; transition: color var(--transition); }
+  .footer-link:hover { color: var(--text); text-decoration: underline; }
+  .footer-name { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-faint); margin: var(--space-xs) 0 0; }
+  @media (max-width: 728px) {
+    body { font-size: 18px; line-height: 1.55; }
+    .hero-inner { padding: 56px var(--gutter) 48px; }
+    .story { grid-template-columns: 1fr; }
+    .story-num { font-size: 15px; color: var(--accent); margin-bottom: var(--space-xs); }
+    .story-title { font-size: 18px; }
+    .story-summary { font-size: 15px; }
+    .section-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">AI × UI × UX</a>
+    <a class="topbar-link" href="../index.html">返回首頁</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>AI × UI × UX 週報精選</h1>
+    <p class="hero-sub">MCP 2.0 走向無狀態、Chrome WebMCP 持續改版；設計端則討論 UI 新方向、設計師角色的未來，以及設計系統如何成為 AI 代理讀得懂的設計意圖。</p>
+    <p class="hero-date">2026/11/23 – 2026/11/30</p>
+    <a class="btn-primary" href="../index.html">返回首頁</a>
+  </div>
+</header>
+
+<main>
+  <section class="section section--ai">
+    <div class="section-head">
+      <h2 class="section-title">AI 工具與應用</h2>
+      <p class="section-desc">協定、代理與開發觀點 · 4 則</p>
+    </div>
+      <article class="story">
+        <div class="story-num">01</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">MCP</span><span class="tag">Protocol</span><span class="tag">AI Agent</span></div>
+          <h3 class="story-title"><a href="https://aishwaryasrinivasan.substack.com/p/mcp-20-what-actually-changed-when-the-protocol-went-stateless" target="_blank" rel="noopener">MCP 2.0（2026-07-28 規格）正式走向無狀態：每個請求自成一體，伺服器更易水平擴充</a></h3>
+          <p class="story-summary">這份被稱為「MCP 2.0」的規格最大變動是讓協定預設無狀態，不再需要黏著單一伺服器實例的 session。連帶改變傳輸與路由、多輪請求、快取與授權設計，並列出需要遷移的棄用項目，已開發 MCP 伺服器的團隊值得盡早評估。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://aishwaryasrinivasan.substack.com/p/mcp-20-what-actually-changed-when-the-protocol-went-stateless" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">AI with Aish · Substack</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">02</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">WebMCP</span><span class="tag">Chrome</span><span class="tag">Web API</span></div>
+          <h3 class="story-title"><a href="https://github.com/webmachinelearning/webmcp/pull/373" target="_blank" rel="noopener">Chrome WebMCP 再調整：Tool 介面取代 RegisteredTool，新增 waitForToolsUntil() 支援非同步註冊</a></h3>
+          <p class="story-summary">Chrome 160 起 getTools() 回傳新的 Tool 介面物件（window 更名為 source，且不可 JSON 序列化），並新增 waitForToolsUntil(promise) 讓 SPA 告知瀏覽器代理工具仍在註冊中。團隊預告 API 在 2027 年初上線前還會大幅變動，讓網站可被 AI 代理操作的開發者需持續追蹤。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://github.com/webmachinelearning/webmcp/pull/373" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Chrome Built-in AI EPP · WebMCP</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">03</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">AI Coding</span><span class="tag">Simon Willison</span><span class="tag">產業觀點</span></div>
+          <h3 class="story-title"><a href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do" target="_blank" rel="noopener">Simon Willison：「寫程式已被解決」之後，工程師該做什麼？</a></h3>
+          <p class="story-summary">資深工程師 Simon Willison 重返 Lenny's Podcast，談過去一年工作方式的劇變、沉迷 AI 的「AI mania」狀態、他為何認為提示詞注入可能已被解決，以及為何每位工程師都需要行銷夥伴。適合想掌握 AI 時代工程角色變化的讀者。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Lenny's Newsletter</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">04</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Figma MCP</span><span class="tag">Code Connect</span><span class="tag">Design to Code</span></div>
+          <h3 class="story-title">Agentic 設計工作流：用 Figma MCP 與 Code Connect 讓 AI 程式代理讀懂設計系統</h3>
+          <p class="story-summary">Medium 摘要推薦的實戰指南，整理把 AI 編碼代理帶入真實設計開發流程的心得：透過 Figma MCP 讀取變數、元件與版面，再以 Code Connect 對應到程式碼元件，縮短設計到實作的落差。</p>
+          <div class="refs"><span class="refs-label">參考連結</span><ul><li><a href="https://www.figma.com/blog/workflow-lab-expanding-the-canvas-with-figma-mcp/" target="_blank" rel="noopener">Figma：Workflow Lab — 用 Figma MCP 擴展畫布</a></li><li><a href="https://www.figma.com/blog/workflow-lab-moving-between-design-and-code-with-agents/" target="_blank" rel="noopener">Figma：Workflow Lab — 用代理在設計與程式碼之間往返</a></li><li><a href="https://uxdesign.cc/designing-with-claude-code-and-codex-cli-building-ai-driven-workflows-powered-by-code-connect-ui-f10c136ec11f" target="_blank" rel="noopener">UX Collective：Designing with Claude Code and Codex CLI（Code Connect）</a></li></ul></div>
+          <div class="story-actions"><span class="story-source">Medium · Dimitar Ivanovski</span></div>
+        </div>
+      </article>
+  </section>
+
+  <section class="section section--ux">
+    <div class="section-head">
+      <h2 class="section-title">UI/UX 設計</h2>
+      <p class="section-desc">趨勢、職涯與設計系統 · 3 則</p>
+    </div>
+      <article class="story">
+        <div class="story-num">05</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">UI 趨勢</span><span class="tag">2026–2027</span><span class="tag">視覺設計</span></div>
+          <h3 class="story-title">UI 設計方向 2026–2027：介面正朝新的視覺語言演進</h3>
+          <p class="story-summary">Michal Malewicz 在 Medium 上盤點未來兩年的 UI 設計走向，指出介面已在探索令人興奮的新方向，也提醒設計師別盲目追逐風格。本期 Medium 摘要中互動數最高的設計類文章之一。</p>
+          <div class="refs"><span class="refs-label">參考連結</span><ul><li><a href="https://musemind.agency/blog/ui-design-trends" target="_blank" rel="noopener">Musemind：23 UI Design Trends in 2026</a></li><li><a href="https://www.lazarev.agency/articles/ui-trends-2026" target="_blank" rel="noopener">Lazarev：UI Trends 2026</a></li><li><a href="https://uxdesign.cc/the-most-popular-experience-design-trends-of-2026-3ca85c8a3e3d" target="_blank" rel="noopener">UX Collective：The most popular experience design trends of 2026</a></li></ul></div>
+          <div class="story-actions"><span class="story-source">Medium · Michal Malewicz</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">06</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">設計產業</span><span class="tag">UX 職涯</span><span class="tag">AI 時代</span></div>
+          <h3 class="story-title">UX/UI 設計的黃金時代沒有結束，而是剛開始</h3>
+          <p class="story-summary">uxpeak 回應「UX/UI 黃金時代已終結」的說法，主張在 AI 讓產出變容易的此刻，設計判斷與問題定義反而更稀缺。呼應近期關於設計師角色從「製作」轉向「決策」的討論。</p>
+          <div class="refs"><span class="refs-label">參考連結</span><ul><li><a href="https://uxplanet.org/the-golden-age-of-ux-is-over-ac318099c5b9" target="_blank" rel="noopener">UX Planet：The Golden Age of UX is Over</a></li><li><a href="https://uxdesign.cc/five-eras-of-ux-design-and-the-lessons-to-keep-in-the-ai-era-d76a548747a9" target="_blank" rel="noopener">UX Collective：Five eras of UX design and the lessons to keep in the AI era</a></li><li><a href="https://andybudd.com/archives/2017/08/the_golden_age_of_ux_may_be_over-_but_no" target="_blank" rel="noopener">Andy Budd：The golden age of UX may be over, but…</a></li></ul></div>
+          <div class="story-actions"><span class="story-source">Medium · uxpeak</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">07</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Design System</span><span class="tag">DESIGN.md</span><span class="tag">Figma</span></div>
+          <h3 class="story-title"><a href="https://uxdesign.cc/your-design-system-was-never-the-components-9605130c3038" target="_blank" rel="noopener">你的設計系統從來不只是元件：Google、Atlassian、Figma 都開始提供「說明設計理由」的檔案</a></h3>
+          <p class="story-summary">Takuma Kakehi 觀察到三家公司現在都附上記錄設計意圖的檔案，讓人與 AI 代理都能理解「為什麼這樣設計」，而不只是拿到元件庫。這與近期 DESIGN.md 的趨勢一致，對維護設計系統的團隊很有參考價值。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://uxdesign.cc/your-design-system-was-never-the-components-9605130c3038" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">UX Collective · Takuma Kakehi</span></div>
+        </div>
+      </article>
+  </section>
+</main>
+
+<footer>
+  <a class="footer-link" href="../index.html">返回首頁</a>
+  <p class="footer-name">AI × UI × UX 週報精選 · 共收錄 7 則</p>
+</footer>
+
+</body>
+</html>
