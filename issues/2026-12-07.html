@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI × UI × UX 週報精選 — 2026/11/30 – 2026/12/07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000; --text: #242424; --text-soft: #6b6b6b; --text-faint: #a8a8a8;
+    --bg: #ffffff; --divider: #f2f2f2; --tag-bg: #f2f2f2; --btn-bg: #191919; --btn-text: #ffffff;
+    --medium-green: #1a8917;
+    --accent-ai: #c4561d; --accent-ai-tint: rgba(196, 86, 29, 0.08);
+    --accent-ux: var(--medium-green); --accent-ux-tint: rgba(26, 137, 23, 0.08);
+    --font-ui: "Inter", "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-body: "Source Serif 4", "Noto Serif TC", Georgia, Cambria, "Times New Roman", serif;
+    --font-display: "DM Serif Display", "Noto Serif TC", Georgia, serif;
+    --fs-hero: clamp(48px, 9vw, 96px); --fs-subtitle: 22px; --fs-section-title: 24px;
+    --fs-story-title: 20px; --fs-body: 20px; --fs-summary: 16px; --fs-ui: 14px; --fs-meta: 13px; --fs-tag: 14px;
+    --fw-regular: 400; --fw-medium: 500; --fw-bold: 700;
+    --lh-hero: 1.0; --lh-heading: 1.25; --lh-body: 1.6; --lh-summary: 1.5;
+    --ls-hero: -0.03em; --ls-heading: -0.01em;
+    --column: 680px; --page-width: 1192px; --topbar-height: 57px; --gutter: 24px;
+    --space-xs: 8px; --space-sm: 16px; --space-md: 24px; --space-lg: 32px; --space-xl: 48px; --space-2xl: 56px;
+    --border-line: 1px solid var(--divider); --border-accent-width: 3px; --radius-pill: 99em;
+    --btn-padding: 10px 40px; --btn-sm-padding: 6px 16px; --tag-padding: 6px 14px;
+    --transition: 0.2s ease;
+  }
+  .section--ai { --accent: var(--accent-ai); --accent-tint: var(--accent-ai-tint); }
+  .section--ux { --accent: var(--accent-ux); --accent-tint: var(--accent-ux-tint); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body);
+         font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); height: var(--topbar-height);
+            border-bottom: var(--border-line); }
+  .topbar-inner { max-width: var(--page-width); height: 100%; margin: 0 auto; padding: 0 var(--gutter);
+                  display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-family: var(--font-display); font-size: 26px; color: var(--black); text-decoration: none; }
+  .topbar-link { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft);
+                 text-decoration: none; transition: color var(--transition); }
+  .topbar-link:hover { color: var(--text); }
+  .hero { border-bottom: var(--border-line); }
+  .hero-inner { max-width: var(--page-width); margin: 0 auto; padding: 88px var(--gutter) 80px; }
+  .hero h1 { font-family: var(--font-display); font-weight: var(--fw-regular); font-size: var(--fs-hero);
+             line-height: var(--lh-hero); letter-spacing: var(--ls-hero); color: var(--black); margin: 0 0 var(--space-md); }
+  .hero-sub { font-size: var(--fs-subtitle); color: var(--text); margin: 0 0 var(--space-sm); max-width: 640px; }
+  .hero-date { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft); margin: 0 0 var(--space-lg); }
+  .btn-primary { display: inline-block; font-family: var(--font-ui); font-size: var(--fs-ui); font-weight: var(--fw-medium);
+                 background: var(--btn-bg); color: var(--btn-text); padding: var(--btn-padding);
+                 border-radius: var(--radius-pill); text-decoration: none; transition: opacity var(--transition); }
+  .btn-primary:hover { opacity: 0.85; }
+  main { max-width: var(--column); margin: 0 auto; padding: var(--space-2xl) var(--gutter) var(--space-xl); }
+  .section + .section { margin-top: var(--space-2xl); padding-top: var(--space-2xl); border-top: var(--border-line); }
+  .section-head { border-left: var(--border-accent-width) solid var(--accent); padding-left: var(--space-sm);
+                  margin-bottom: var(--space-sm); }
+  .section-title { font-family: var(--font-ui); font-size: var(--fs-section-title); font-weight: var(--fw-bold);
+                   letter-spacing: var(--ls-heading); color: var(--black); margin: 0; line-height: var(--lh-heading); }
+  .section-desc { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-soft); margin: 4px 0 0; }
+  .story { display: grid; grid-template-columns: 48px 1fr; gap: 0; padding: var(--space-md) 0; border-bottom: var(--border-line); }
+  .story:last-child { border-bottom: none; }
+  .story-num { font-family: var(--font-ui); font-size: 28px; font-weight: var(--fw-bold); color: var(--text-faint); line-height: 1.1; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: 12px; }
+  .tag { font-family: var(--font-ui); font-size: var(--fs-tag); background: var(--tag-bg); color: var(--text);
+         padding: var(--tag-padding); border-radius: var(--radius-pill); line-height: 1.2; }
+  .tag--accent { background: var(--accent-tint); color: var(--accent); }
+  .story-title { font-family: var(--font-ui); font-weight: var(--fw-bold); font-size: var(--fs-story-title);
+                 line-height: var(--lh-heading); letter-spacing: var(--ls-heading); color: var(--black); margin: 0 0 var(--space-xs); }
+  .story-title a { text-decoration: none; }
+  .story-title a:hover { text-decoration: underline; }
+  .story-summary { font-size: var(--fs-summary); line-height: var(--lh-summary); color: var(--text-soft); margin: 0 0 var(--space-sm);
+                   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .refs { font-family: var(--font-ui); font-size: var(--fs-meta); margin: 0 0 var(--space-sm); }
+  .refs-label { color: var(--text-faint); }
+  .refs ul { margin: 4px 0 0; padding-left: 18px; }
+  .refs li { color: var(--text-soft); line-height: 1.6; }
+  .refs a { color: var(--text-soft); text-decoration: none; }
+  .refs a:hover { color: var(--text); text-decoration: underline; }
+  .story-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+  .btn-outline { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text); border: 1px solid var(--text);
+                 background: transparent; padding: var(--btn-sm-padding); border-radius: var(--radius-pill);
+                 text-decoration: none; transition: background var(--transition), color var(--transition); }
+  .btn-outline:hover { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+  .story-source { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-soft); }
+  footer { border-top: var(--border-line); text-align: center; padding: var(--space-lg) var(--gutter) var(--space-xl); }
+  .footer-link { font-family: var(--font-ui); font-size: var(--fs-ui); color: var(--text-soft); text-decoration: none; transition: color var(--transition); }
+  .footer-link:hover { color: var(--text); text-decoration: underline; }
+  .footer-name { font-family: var(--font-ui); font-size: var(--fs-meta); color: var(--text-faint); margin: var(--space-xs) 0 0; }
+  @media (max-width: 728px) {
+    body { font-size: 18px; line-height: 1.55; }
+    .hero-inner { padding: 56px var(--gutter) 48px; }
+    .story { grid-template-columns: 1fr; }
+    .story-num { font-size: 15px; color: var(--accent); margin-bottom: var(--space-xs); }
+    .story-title { font-size: 18px; }
+    .story-summary { font-size: 15px; }
+    .section-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">AI × UI × UX</a>
+    <a class="topbar-link" href="../index.html">返回首頁</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>AI × UI × UX 週報精選</h1>
+    <p class="hero-sub">AI 代理的人類監督設計、Claude Apps 與 Google Stitch 的新協作功能，以及設計師如何用 DESIGN.md、AI Evals 與 AI-Ready 設計系統，在介面逐漸退場的時代找到新位置。</p>
+    <p class="hero-date">2026/11/30 – 2026/12/07</p>
+    <a class="btn-primary" href="../index.html">返回首頁</a>
+  </div>
+</header>
+
+<main>
+  <section class="section section--ai">
+    <div class="section-head">
+      <h2 class="section-title">AI 工具與應用</h2>
+      <p class="section-desc">代理監督、Claude 與設計工具 · 4 則</p>
+    </div>
+      <article class="story">
+        <div class="story-num">01</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">AI Agent</span><span class="tag">Human-in-the-Loop</span><span class="tag">AI 安全</span></div>
+          <h3 class="story-title"><a href="https://aishwaryasrinivasan.substack.com/p/human-in-the-loop-vs-human-on-the" target="_blank" rel="noopener">人在迴路中 vs 人在迴路上：AI 代理該由人核准每個動作，還是由人監看並隨時介入？</a></h3>
+          <p class="story-summary">當 AI 從「建議」走向「執行」，監督層級就成為核心設計問題。文章比較兩種模式的取捨，並提出以「可逆性與風險高低」逐一決定每個動作的監督方式，也提醒核准點過多會造成核准疲勞。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://aishwaryasrinivasan.substack.com/p/human-in-the-loop-vs-human-on-the" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">AI with Aish · Substack</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">02</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Claude Apps</span><span class="tag">Artifacts</span><span class="tag">No-code</span></div>
+          <h3 class="story-title"><a href="https://uxplanet.org/claude-apps-the-new-must-try-claude-feature-cb3be1fd6ed0" target="_blank" rel="noopener">Claude Apps 上線：把 Artifact 安裝成桌面 App，用一句提示詞做出自己的工具</a></h3>
+          <p class="story-summary">Nick Babich 介紹 Claude Apps 目前以 Beta 形式向所有方案推出，可將做好的 Artifact 以「安裝為 App」的方式放上 Mac 或 Windows。他也提醒會綁定 Claude 生態系，建議先從一個重複性工作流開始。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://uxplanet.org/claude-apps-the-new-must-try-claude-feature-cb3be1fd6ed0" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Medium · Nick Babich · UX Planet</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">03</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Google Stitch</span><span class="tag">AI Design</span><span class="tag">協作</span></div>
+          <h3 class="story-title">Google Stitch 加入留言功能：AI 設計工具更靠近團隊協作</h3>
+          <p class="story-summary">Medium 摘要推薦的文章指出，Stitch 新增畫布上的意見回饋與電子郵件通知，讓 AI 生成的設計能進入團隊審閱流程。Stitch 今年已改版為 AI 原生的無限畫布，協作能力是它能否取代傳統工具的關鍵。</p>
+          <div class="refs"><span class="refs-label">參考連結</span><ul><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/" target="_blank" rel="noopener">Google 官方部落格：Stitch updates</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/" target="_blank" rel="noopener">Google：Introducing “vibe design” with Stitch</a></li><li><a href="https://designcompass.org/en/2026/03/19/google-stitch-major-update/" target="_blank" rel="noopener">Design Compass：Google Stitch major update</a></li></ul></div>
+          <div class="story-actions"><span class="story-source">Medium · Victor Lee</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">04</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">DESIGN.md</span><span class="tag">Claude Code</span><span class="tag">Design Tools</span></div>
+          <h3 class="story-title">用 DESIGN.md 搭配 Claude Code 30 天：生成的介面到底改變了什麼？</h3>
+          <p class="story-summary">作者花 30 天調校 DESIGN.md，記錄讓 Claude Code 產出的 UI 更一致的做法。DESIGN.md 就是設計版的 CLAUDE.md，把色彩、字級與間距等規則交給代理，已成為近期設計與開發交會處的熱門主題。</p>
+          <div class="refs"><span class="refs-label">參考連結</span><ul><li><a href="https://uxdesign.cc/how-to-write-a-design-md-file-claude-can-actually-use-2d89d183f823" target="_blank" rel="noopener">UX Collective：How to write a DESIGN.md file Claude can actually use</a></li><li><a href="https://uxplanet.org/claude-md-vs-design-md-what-to-put-in-each-for-claude-code-53647d015bfd" target="_blank" rel="noopener">UX Planet：CLAUDE.md vs DESIGN.md — what to put in each</a></li><li><a href="https://dev.to/hassann/what-is-designmd-for-coding-agents-21ah" target="_blank" rel="noopener">DEV：What is DESIGN.md for coding agents?</a></li></ul></div>
+          <div class="story-actions"><span class="story-source">Medium · Rishi Sharma · Bootcamp</span></div>
+        </div>
+      </article>
+  </section>
+
+  <section class="section section--ux">
+    <div class="section-head">
+      <h2 class="section-title">UI/UX 設計</h2>
+      <p class="section-desc">AI Evals、設計思維與設計系統 · 3 則</p>
+    </div>
+      <article class="story">
+        <div class="story-num">05</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">AI Evals</span><span class="tag">UX 研究</span><span class="tag">Smashing</span></div>
+          <h3 class="story-title"><a href="https://evals-lab.com/" target="_blank" rel="noopener">設計師的 AI Evals 入門：為什麼設計師該參與 AI 功能的評測</a></h3>
+          <p class="story-summary">Vitaly Friedman 指出 AI Evals 就是為非確定性行為設計的評測套件，流程與 UX 研究相似：準備情境、制定評分標準，再由人或 LLM 擔任評審。附上免費互動工具 AI Evals Lab，帶你從範圍定義走到評分標準。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://evals-lab.com/" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Smashing Magazine · Vitaly Friedman</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">06</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">設計思維</span><span class="tag">AX</span><span class="tag">AI 時代</span></div>
+          <h3 class="story-title"><a href="https://uxdesign.cc/the-end-of-the-interface-is-the-beginning-of-design-69752781d066" target="_blank" rel="noopener">介面的終點，是設計的起點</a></h3>
+          <p class="story-summary">Patrizia Bertini 觀察到 AI 已能不靠設計師產出介面，若設計只剩輸出與像素，就會被視為「像素推手」。她引用 John Maeda 的設計趨勢報告，談從 UX 走向代理體驗（AX），並主張設計價值回到問題定義與判斷。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://uxdesign.cc/the-end-of-the-interface-is-the-beginning-of-design-69752781d066" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">UX Collective · Patrizia Bertini</span></div>
+        </div>
+      </article>
+      <article class="story">
+        <div class="story-num">07</div>
+        <div class="story-body">
+          <div class="tags"><span class="tag tag--accent">Design System</span><span class="tag">AI-Ready</span><span class="tag">MCP</span></div>
+          <h3 class="story-title"><a href="https://www.designsystemscollective.com/ai-ready-design-systems-10-reflections-99b38ee2f397" target="_blank" rel="noopener">AI-Ready 設計系統：Diana Wolosin 的 10 點反思</a></h3>
+          <p class="story-summary">作者分享把設計系統從 Figma 轉向機器可讀、並透過 MCP 提供給 AI 工具的心得，指出團隊常在還沒整理好既有元件文件前就想「AI 化」，且組織準備度往往比技術更難。與上週 DESIGN.md 趨勢互相呼應。</p>
+          
+          <div class="story-actions"><a class="btn-outline" href="https://www.designsystemscollective.com/ai-ready-design-systems-10-reflections-99b38ee2f397" target="_blank" rel="noopener">閱讀原文</a><span class="story-source">Design Systems Collective · Diana Wolosin</span></div>
+        </div>
+      </article>
+  </section>
+</main>
+
+<footer>
+  <a class="footer-link" href="../index.html">返回首頁</a>
+  <p class="footer-name">AI × UI × UX 週報精選 · 共收錄 7 則</p>
+</footer>
+
+</body>
+</html>
